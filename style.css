@@ -493,6 +493,38 @@ main {
   display: none;
 }
 
+.btn-subir-arriba {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: #eb0e87;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.btn-subir-arriba.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.btn-subir-arriba:active {
+  transform: scale(0.95);
+}
+
 @media (max-width: 719px) {
   .menu-hamburguesa {
     display: flex;
@@ -574,13 +606,14 @@ main {
 
   .carrusel-track {
     display: flex;
-    overflow-x: auto;
+    overflow-x: hidden;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     width: 100%;
-    border-radius: 8px;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    border-radius: 16px;
+    overflow: hidden;
   }
 
   .carrusel-track::-webkit-scrollbar {
@@ -592,10 +625,32 @@ main {
     flex: 0 0 100% !important;
     width: 100% !important;
     max-width: 100% !important;
-    aspect-ratio: 4 / 3;
-    object-fit: contain !important;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover !important;
     scroll-snap-align: center;
-    border-radius: 8px;
+    border-radius: 0;
+  }
+
+  .carrusel-track img[src*="still_growing"],
+  .carrusel-track img[src*="fondo_muñeca"],
+  .carrusel-track img[src*="starter_pack"],
+  .carrusel-track img[src*="paquete_zintia"],
+  .carrusel-track img[src*="logo"],
+  .carrusel-track img[src*="dolasol_b"],
+  .carrusel-track img[src*="dolasol_w"],
+  .carrusel-track img[src*="dolasol_simple"] {
+    object-fit: contain !important;
+    background-color: #ffffff;
+    padding: 12px;
+  }
+
+  .carrusel-track img[src*="paquete_zintia"] {
+    background-color: #f7f3f0;
+  }
+
+  .carrusel-track img.fondo-negro {
+    background-color: #000000;
   }
 
   .btn-carrusel {
@@ -612,11 +667,16 @@ main {
     justify-content: center;
     flex-shrink: 0;
     z-index: 10;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   }
 
   .btn-carrusel:active {
     transform: scale(0.95);
+  }
+
+  .btn-subir-arriba {
+    right: 16px;
+    bottom: 76px;
   }
 }
 
@@ -786,5 +846,11 @@ main {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
     align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-subir-arriba {
+    transition: none;
   }
 }
